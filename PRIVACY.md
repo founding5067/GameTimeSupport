@@ -1,6 +1,6 @@
 # GameTime Privacy Policy
 
-Last updated: November 11, 2026
+Last updated: December 4, 2026
 
 GameTime lets you post when you're playing a game and see when your friends are. This page explains what the app keeps, where it keeps it, and who can see it. It covers the iPhone app listed on the App Store as "GameTime: Game Session Planner" (called GameTime below).
 
@@ -49,13 +49,13 @@ If you report a profile or session, the report is saved to a public CloudKit dat
 - For a session report: the session's ID and game title.
 - The app version.
 
-I use reports only to keep GameTime safe, which is my reason for keeping them. I can't remove anyone's content or account, because it lives in their own iCloud. What I can do is change the lists that names, games, reactions, quick replies and notes are picked from, so if something on them is being misused, I remove it.
+I use reports only to keep GameTime safe, which is my reason for keeping them. I can't remove anyone's content or account, because it lives in their own iCloud. What I can do is change the lists that names, games, reactions, quick replies and notes are picked from, so if something on them is being misused, I remove it. I can change the game list at any time. The other lists are built into the app, so changing them takes an app update.
 
 I delete a report once I've dealt with it, and no later than 12 months after it was sent. Delete my data does not remove reports. To have a report removed sooner, email me at the address below.
 
 ## The game list (GitHub)
 
-The games, name words, avatar emoji, reactions, quick replies and "Free tonight" notes you pick from come from a file in this repository, `gametime.json`. About once a week the app downloads it from `raw.githubusercontent.com`. The request carries nothing about you or your account, but like any web request it reveals your IP address to GitHub. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) for how GitHub handles that. I don't see those requests.
+The games you pick from come from a file in this repository, `gametime.json`. The file also says whether GameTime is still running and the oldest app version allowed to run. Name words, avatar emoji, reactions, quick replies and "Free tonight" notes are built into the app. About every two days the app downloads the file from `raw.githubusercontent.com`, and you can also check for a new one in Settings. The request carries nothing about you or your account, but like any web request it reveals your IP address to GitHub. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) for how GitHub handles that. I don't see those requests.
 
 ## Recap cards
 

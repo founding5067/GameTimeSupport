@@ -1,6 +1,6 @@
 # GameTime Terms of Use
 
-Last updated: November 11, 2026
+Last updated: December 4, 2026
 
 These are the rules for using GameTime. By using the app you agree to them. They sit alongside the [Privacy Policy](PRIVACY.md) and Apple's [standard Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). They cover the iPhone app listed on the App Store as "GameTime: Game Session Planner" (called GameTime below).
 
@@ -33,7 +33,7 @@ To keep things clean, nobody can type what friends see. Display names, games, re
 
 Every profile and session has a Report option. Pick a reason, add a note if you like, and send it. The person you report isn't told it was you. You can also block anyone from their profile or from Settings > Blocked. Blocked people can't send you invites or see your sessions.
 
-I review reports within 24 hours. What you post is saved in your own iCloud, so I can't edit or delete other people's content or remove anyone from the app. If a report shows something on the lists is being misused, I take it off the lists. Blocking is what ends contact.
+I review reports within 24 hours. What you post is saved in your own iCloud, so I can't edit or delete other people's content or remove anyone from the app. If a report shows something on the lists is being misused, I take it off the lists. For lists built into the app, that takes an app update. Blocking is what ends contact.
 
 GameTime doesn't let you interact with people who aren't your friends. They can't see your sessions or profile, and they can't add you to anything. So the best way to deal with poor behavior is to stop being friends: remove them from their profile, or block them so they can't come back through your invite link.
 
