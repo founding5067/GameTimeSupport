@@ -27,7 +27,7 @@ A number, bumped whenever the data changes.
 
 ### `isAppActive`
 
-The off switch: `true` or `false`, without quotes. The app checks this file **every 2 days** (someone can also ask in Settings, at most every 12 hours) and saves the answer on the device.
+The off switch: `true` or `false`, without quotes. The app checks this file **once a week** (someone can also ask in Settings, at most every 12 hours) and saves the answer on the device.
 
 | The file says | The app shows |
 | --- | --- |
@@ -35,7 +35,7 @@ The off switch: `true` or `false`, without quotes. The app checks this file **ev
 | `"isAppActive": false` | after the age check, a message that GameTime has shut down |
 | nothing readable: the file is gone (404), GitHub is down or rate limiting, the phone is offline, or the file isn't valid JSON | whatever the last good answer said (the app, as normal, if there never was one) |
 
-So an outage or an offline phone never shuts the app down, and a change can take up to 2 days to reach people. Builds from before this field existed ignore it. Leave it `true` and set it to `false` only when you mean to shut the app down.
+So an outage or an offline phone never shuts the app down, and a change can take up to a week to reach people. Builds from before this field existed ignore it. Leave it `true` and set it to `false` only when you mean to shut the app down.
 
 ### `minimumVersion`
 
