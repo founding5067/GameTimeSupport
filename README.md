@@ -27,15 +27,15 @@ A number, bumped whenever the data changes.
 
 ### `isAppActive`
 
-The off switch: `true` or `false`, without quotes. The app asks for this file **every time it opens or comes to the front** (at most once a minute after a good answer), and what it does depends on the answer:
+The off switch: `true` or `false`, without quotes. The app checks this file **every 2 days** (someone can also ask in Settings, at most every 12 hours) and saves the answer on the device.
 
 | The file says | The app shows |
 | --- | --- |
 | `"isAppActive": true`, or no `isAppActive`, or something that isn't `true` or `false` | the app, as normal |
 | `"isAppActive": false` | after the age check, a message that GameTime has shut down |
-| nothing readable: the file is gone (404), GitHub is down or rate limiting, the phone is offline, or the file isn't valid JSON | the same shutdown message, until a later check works |
+| nothing readable: the file is gone (404), GitHub is down or rate limiting, the phone is offline, or the file isn't valid JSON | whatever the last good answer said (the app, as normal, if there never was one) |
 
-So **a broken `gametime.json` shuts the app down for everyone who opens it**, and so does a GitHub outage or an offline phone. A good answer brings the app back by itself. `raw.githubusercontent.com` caches for a few minutes, so a change can take that long to arrive. Builds from before this field existed ignore it. Leave it `true` and set it to `false` only when you mean to shut the app down.
+So an outage or an offline phone never shuts the app down, and a change can take up to 2 days to reach people. Builds from before this field existed ignore it. Leave it `true` and set it to `false` only when you mean to shut the app down.
 
 ### `minimumVersion`
 
@@ -52,7 +52,7 @@ The app cleans, dedupes and sorts the names alphabetically, so the order in the 
 - Keep `games` alphabetical with no duplicates.
 - Keep entries family-friendly, since users see them.
 - Only raise `minimumVersion` once the build it names can be downloaded, or people will be told to update to something that isn't there. Set `isAppActive` to `false` only when you mean to shut the app down.
-- Check the file parses before every push (`python3 -m json.tool gametime.json > /dev/null`): a file the app can't read shuts it down.
+- Check the file parses before every push (`python3 -m json.tool gametime.json > /dev/null`): a file the app can't read is ignored, so nobody gets your change.
 - Bump `version`.
 
 ## Requesting changes
