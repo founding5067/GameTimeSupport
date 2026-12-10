@@ -10,7 +10,7 @@ Don't add a `Co-Authored-By` line to commit messages, and don't add a "Generated
 
 The public support repo for the GameTime app. There is no code here. It holds:
 
-- `gametime.json`, the data file the app downloads about once a week for its game list and its `isAppActive` and `minimumVersion` switches. The other pick lists are built into the app. The app reads it from `raw.githubusercontent.com/founding5067/GameTimeSupport/main/gametime.json`, so only what's on `main` reaches users.
+- `gametime.json`, the data file the app checks once a week for its game list and its `isAppActive` and `minimumVersion` switches. The other pick lists are built into the app. The app reads it from `raw.githubusercontent.com/founding5067/GameTimeSupport/main/gametime.json`, so only what's on `main` reaches users.
 - `PRIVACY.md` and `TERMS.md`, the Privacy Policy and Terms of Use, linked from the app's Settings. The app links to the `main` branch.
 - `README.md`, the field reference for `gametime.json`.
 - `.github/`, with `CODEOWNERS` and the issue forms for requesting new games and other data changes.
@@ -21,7 +21,7 @@ The rules are in `README.md` under "Editing the data". The short version:
 
 - Keep `games` alphabetical with no duplicates.
 - Keep entries family-friendly.
-- Raise `minimumVersion` only once the build it names is live on the App Store. `"isAppActive": false` shuts the app down after the age check, and so does a file the app can't fetch or read, so never push a `gametime.json` that doesn't parse. Bump `version` whenever the data changes.
+- Raise `minimumVersion` only once the build it names is live on the App Store. `"isAppActive": false` shuts the app down after the age check. A file the app can't fetch or read keeps its last answer, but still never push a `gametime.json` that doesn't parse. Bump `version` whenever the data changes.
 - Check it still parses: `python3 -m json.tool gametime.json > /dev/null`
 - Update the entry counts in the `README.md` table when they change.
 
