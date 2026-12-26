@@ -1,0 +1,66 @@
+# Checks gametime.json, the file the app fetches from main, on every pull request and push to main. It runs on Linux and
+# takes seconds, and this repo is public, so the minutes are free.
+
+name: Validate data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "gametime.json"
+      - ".github/workflows/validate.yml"
+  pull_request:
+    paths:
+      - "gametime.json"
+      - ".github/workflows/validate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch replaces a run still going.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gametime-json:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate gametime.json
+        run: |
+          python3 - <<'PY'
+          import json, sys
+
+          with open("gametime.json", encoding="utf-8") as f:
+              data = json.load(f)  # fails if the file doesn't parse
+
+          errors = []
+          if not isinstance(data.get("version"), int):
+              errors.append("version must be an integer")
+          if not isinstance(data.get("isAppActive"), bool):
+              errors.append("isAppActive must be true or false")
+          if not isinstance(data.get("minimumVersion"), str):
+              errors.append("minimumVersion must be a string")
+
+          games = data.get("games")
+          if not isinstance(games, list) or not all(isinstance(g, str) and g.strip() for g in games):
+              errors.append("games must be a list of non-empty strings")
+          else:
+              if games != sorted(games, key=str.casefold):
+                  errors.append("games must be alphabetical")
+              seen = set()
+              for g in games:
+                  if g.casefold() in seen:
+                      errors.append(f"duplicate game: {g}")
+                  seen.add(g.casefold())
+
+          if errors:
+              print("\n".join(f"error: {e}" for e in errors))
+              sys.exit(1)
+          print(f"ok: version {data['version']}, {len(games)} games")
+          PY
